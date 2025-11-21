@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<!-- 
+   Adien-Neil McLeod
+   2407731
+   Web Programming (CIT2011)
+   Individual assignment 2
+   Semester 2 AY 24-25
+-->
+<html lang="en">
+<head>
+    <!-- Meta tags for character encoding and responsive design -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - McLeod's Cafe</title>
+    <!-- font for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Link to external CSS stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 
+        Header Section
+    -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo">McLeod's <span>Cafe</span></div>
+                    <p class="slogan">Pause. Sip. Relax.</p>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#menu">Menu</a></li>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- 
+        Main Content Section: Contains the registration form
+        I use semantic <main> element for the page structure
+    -->
+    <main>
+        <section class="form-section">
+            <div class="container">
+                <div class="form-container">
+                    <h2 class="section-title">Create Your Account</h2>
+                    <!-- 
+                        Registration Form, here collects the user information for account creation
+                        I use proper form elements with labels for accessibility
+                    -->
+                    <form class="register-form" action="#" method="post">
+                        <!-- Full Name -->
+                        <div class="form-group">
+                            <label for="fullname">Full Name:</label>
+                            <input type="text" id="fullname" name="fullname" required 
+                                   placeholder="Enter your full name">
+                        </div>
+                        
+                        <!-- Date of Birth -->
+                        <div class="form-group">
+                            <label for="dob">Date of Birth:</label>
+                            <input type="date" id="dob" name="dob" required>
+                        </div>
+                        
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email" required 
+                                   placeholder="Enter your email address">
+                        </div>
+                        
+                        <!-- Username -->
+                        <div class="form-group">
+                            <label for="username">Username:</label>
+                            <input type="text" id="username" name="username" required 
+                                   placeholder="Choose a username">
+                        </div>
+                        
+                        <!-- Password -->
+                        <div class="form-group">
+                            <label for="password">Password:</label>
+                            <input type="password" id="password" name="password" required 
+                                   placeholder="Create a password" minlength="6">
+                        </div>
+                        
+                        <!-- Confirm Password for validation -->
+                        <div class="form-group">
+                            <label for="confirm-password">Confirm Password:</label>
+                            <input type="password" id="confirm-password" name="confirm-password" required 
+                                   placeholder="Confirm your password">
+                        </div>
+                        
+                        <!-- Submit -->
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary">Register</button>
+                        </div>
+                        
+                        <!-- Link to login page for existing users -->
+                        <div class="form-footer">
+                            <p>Already have an account? <a href="login.html">Login here</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 
+        Footer Section
+    -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">McLeod's <span>Cafe</span></div>
+                <p>Where community and coffee come together</p>
+                <div class="copyright">
+                    &copy; 2025 McLeod's Cafe. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+

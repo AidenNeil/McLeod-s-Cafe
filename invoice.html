@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<!-- 
+    Adien-Neil McLeod
+    2407731
+    Web Programming (CIT2011)
+    Individual assignment 2
+    Semester 2 AY 24-25
+-->
+<html lang="en">
+<head>
+    <!-- Meta tags for character encoding and responsive design -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice - McLeod's Cafe</title>
+    <!-- font for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Link to external CSS stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 
+        Header Section
+    -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo">McLeod's <span>Cafe</span></div>
+                    <p class="slogan">Pause. Sip. Relax.</p>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#menu">Menu</a></li>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- 
+        Main Content Section: Contains the invoice details
+        I use semantic <main> element for the page structure
+    -->
+    <main>
+        <section class="invoice-section">
+            <div class="container">
+                <div class="invoice-container">
+                    <!-- 
+                        Invoice Header, this contains the business information and invoice details
+                        Displays invoice number and date
+                    -->
+                    <div class="invoice-header">
+                        <div class="invoice-logo">
+                            <h2>McLeod's Cafe</h2>
+                            <p>123 Coffee Lane, Brew City, BC 12345</p>
+                            <p>Phone: (555) 123-4567</p>
+                        </div>
+                        <div class="invoice-info">
+                            <h3>INVOICE</h3>
+                            <p><strong>Invoice #:</strong> INV-2023-001</p>
+                            <!-- Date of the order -->
+                            <p><strong>Date:</strong> <span id="invoice-date"></span></p>
+                        </div>
+                    </div>
+                    
+                    <!-- 
+                        Customer Information Section, this displays the shipping details
+                        Shows where the order was delivered
+                    -->
+                    <div class="invoice-customer">
+                        <h4>Bill To:</h4>
+                        <p>John Doe</p>
+                        <p>123 Main Street</p>
+                        <p>Kingston, Jamaica</p>
+                        <p>Phone: (876) 555-1234</p>
+                    </div>
+                    
+                    <!-- 
+                        Product List, this displays all items in the order
+                        Shows item name, quantity, unit price, and line total
+                    -->
+                    <div class="invoice-items">
+                        <h4>Order Details</h4>
+                        <table class="invoice-table">
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Quantity</th>
+                                    <th>Unit Price</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Cappuccino</td>
+                                    <td>2</td>
+                                    <td>$4.50</td>
+                                    <td>$9.00</td>
+                                </tr>
+                                <tr>
+                                    <td>Blueberry Muffin</td>
+                                    <td>1</td>
+                                    <td>$3.75</td>
+                                    <td>$3.75</td>
+                                </tr>
+                                <tr>
+                                    <td>Latte</td>
+                                    <td>1</td>
+                                    <td>$4.75</td>
+                                    <td>$4.75</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- 
+                        Invoice Totals, this displays the pricing breakdown
+                        Shows subtotal, discount, tax, and final total
+                    -->
+                    <div class="invoice-totals">
+                        <div class="total-row">
+                            <span>Sub-total:</span>
+                            <span>$17.50</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Discount:</span>
+                            <span>-$0.38</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Tax (15%):</span>
+                            <span>$2.57</span>
+                        </div>
+                        <div class="total-row final-total">
+                            <span><strong>Total Cost:</strong></span>
+                            <span><strong>$19.69</strong></span>
+                        </div>
+                    </div>
+                    
+                    <!-- 
+                        Payment Information, this shows the payment method and status
+                        Displays how the order was paid
+                    -->
+                    <div class="invoice-payment">
+                        <h4>Payment Information</h4>
+                        <p><strong>Payment Method:</strong> Cash/Card</p>
+                        <p><strong>Amount Paid:</strong> $19.69</p>
+                        <p><strong>Status:</strong> <span class="status-paid">Paid</span></p>
+                    </div>
+                    
+                    <!-- 
+                        Action Buttons, this allows the user to print or return
+                        Provides options for invoice management
+                    -->
+                    <div class="invoice-actions">
+                        <button onclick="window.print()" class="btn btn-primary">
+                            <i class="fas fa-print"></i> Print Invoice
+                        </button>
+                        <a href="index.html" class="btn btn-secondary">Return to Home</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 
+        Footer Section
+    -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">McLeod's <span>Cafe</span></div>
+                <p>Where community and coffee come together</p>
+                <div class="copyright">
+                        &copy; 2025 McLeod's Cafe. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- 
+        JavaScript, this sets the current date in the invoice
+            here it automatically populates the date field in the invoice date field in the invoice header
+    -->
+    <script>
+        // this sets the invoice date to the current date in the invoice
+        document.getElementById('invoice-date').textContent = new Date().toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+    </script>
+</body>
+</html>
+

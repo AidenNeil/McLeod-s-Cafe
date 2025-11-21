@@ -1,0 +1,1002 @@
+/* 
+    McLeod's Cafe - Main Stylesheet
+    This CSS file contains all styling for the e-commerce cafe website.
+    Uses CSS variables for consistent theming and easy maintenance.
+*/
+
+/* 
+    CSS Variables (Custom Properties)
+    These variables allow for consistent theming across all pages.
+    Colors are chosen to reflect a warm, coffee shop atmosphere.
+*/
+:root {
+    --primary-color: #8B4513;      /* Brown - main brand color */
+    --secondary-color: #D2B48C;     /* Tan - accent color */
+    --accent-color: #A0522D;       /* Sienna - highlights */
+    --light-color: #F5F5DC;        /* Beige - background */
+    --dark-color: #3E2723;         /* Dark brown - text headings */
+    --text-color: #5D4037;         /* Medium brown - body text */
+    --heading-font: 'Georgia', serif;  /* Elegant serif for headings */
+    --body-font: 'Arial', sans-serif;  /* Clean sans-serif for body */
+    --shadow: 0 4px 8px rgba(0,0,0,0.1);  /* Subtle shadow effect */
+    --transition: all 0.3s ease;  /* Smooth transitions */
+}
+
+/* 
+    Base Styles - Universal Reset
+    Resets default browser styles for consistent appearance across browsers
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;  /* Includes padding and border in width calculations */
+}
+
+/* 
+    Body Styles
+    Sets default typography and background for the entire site
+*/
+body {
+    font-family: var(--body-font);
+    color: var(--text-color);
+    line-height: 1.6;  /* Improves readability */
+    background-color: var(--light-color);
+}
+
+/* 
+    Typography - Headings
+    Uses serif font for headings to create visual hierarchy
+*/
+h1, h2, h3 {
+    font-family: var(--heading-font);
+    color: var(--dark-color);
+    margin-bottom: 1rem;
+}
+
+/* Paragraph spacing */
+p {
+    margin-bottom: 1rem;
+}
+
+/* 
+    Link Styles
+    Removes default underline and adds smooth color transition on hover
+*/
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+    transition: var(--transition);
+}
+
+/* 
+    Image Styles
+    Ensures images are responsive and don't overflow containers
+*/
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* 
+    Container Class
+    Centers content and provides consistent width across all pages
+    Responsive: 90% width on small screens, max 1200px on large screens
+*/
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* 
+    Header Styles
+    Sticky header that remains visible when scrolling
+    Uses flexbox for logo and navigation layout
+*/
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem 0;
+    box-shadow: var(--shadow);
+    position: sticky;  /* Stays at top when scrolling */
+    top: 0;
+    z-index: 100;  /* Ensures header appears above other content */
+}
+
+/* Flexbox container for header content */
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo container to hold logo and slogan */
+.logo-container {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Logo styling with accent color for "Cafe" */
+.logo {
+    font-family: var(--heading-font);
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 0.2rem;
+}
+
+.logo span {
+    color: var(--secondary-color);  /* Accent color for "Cafe" */
+}
+
+/* Slogan styling */
+.slogan {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--secondary-color);
+    margin: 0;
+    letter-spacing: 0.1em;
+}
+
+/* 
+    Navigation Styles
+    Horizontal navigation menu with hover effects
+    Uses flexbox for layout and CSS transitions for smooth animations
+*/
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav li {
+    margin-left: 1.5rem;
+}
+
+nav a {
+    color: white;
+    font-weight: 500;
+    padding: 0.5rem 0;
+    position: relative;  /* Allows absolute positioning of ::after pseudo-element */
+}
+
+/* Hover effect changes text color */
+nav a:hover {
+    color: var(--secondary-color);
+}
+
+/* 
+    Animated underline effect on hover
+    Creates a smooth expanding line beneath navigation links
+*/
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;  /* Starts at 0 width */
+    height: 2px;
+    background-color: var(--secondary-color);
+    transition: var(--transition);
+}
+
+/* Expands to full width on hover */
+nav a:hover::after {
+    width: 100%;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('Assets/Coffee shop.webp');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 8rem 0;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    color: white;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--secondary-color);
+    color: var(--dark-color);
+    padding: 0.8rem 1.5rem;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: var(--transition);
+}
+
+.btn:hover {
+    background-color: white;
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+/* Section Styles */
+section {
+    padding: 5rem 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 3px;
+    background-color: var(--accent-color);
+    margin: 1rem auto;
+}
+
+/* Welcome Section */
+.welcome-content {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+
+.welcome-text {
+    flex: 1;
+}
+
+.welcome-image {
+    flex: 1;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 5px solid white;
+}
+
+.welcome-image img {
+    transition: var(--transition);
+}
+
+.welcome-image:hover img {
+    transform: scale(1.05);
+}
+
+/* Menu Section */
+.menu {
+    background-color: white;
+}
+
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.menu-category {
+    background-color: var(--light-color);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.menu-category h3 {
+    color: var(--accent-color);
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.menu-list {
+    list-style: none;
+}
+
+.menu-list li {
+    padding: 0.8rem 0;
+    border-bottom: 1px dashed var(--secondary-color);
+    display: flex;
+    justify-content: space-between;
+}
+
+.menu-list li:last-child {
+    border-bottom: none;
+}
+
+.price {
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+/* Contact Section */
+.contact-content {
+    display: flex;
+    gap: 3rem;
+}
+
+.contact-info {
+    flex: 1;
+}
+
+.contact-details {
+    margin-top: 2rem;
+}
+
+.contact-details p {
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.contact-details i {
+    margin-right: 1rem;
+    color: var(--accent-color);
+    width: 20px;
+}
+
+.social-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+.social-links a:hover {
+    background-color: var(--accent-color);
+    transform: translateY(-3px);
+}
+
+.map {
+    flex: 1;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+/* Footer Styles */
+footer {
+    background-color: var(--dark-color);
+    color: white;
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.footer-logo {
+    font-family: var(--heading-font);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.copyright {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: var(--secondary-color);
+}
+
+/* 
+    ============================================
+    FORM STYLES (Login, Registration, Checkout)
+    ============================================
+*/
+
+/* Form section container */
+.form-section {
+    padding: 5rem 0;
+    min-height: 70vh;
+}
+
+/* Form container with centered card design */
+.form-container {
+    max-width: 500px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 3rem;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+/* Form group for spacing between form fields */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+/* Label styling for form fields */
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--dark-color);
+    font-weight: 500;
+}
+
+/* Input field styling */
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 2px solid var(--secondary-color);
+    border-radius: 5px;
+    font-family: var(--body-font);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+/* Input focus state */
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(160, 82, 45, 0.1);
+}
+
+/* Textarea specific styling */
+.form-group textarea {
+    resize: vertical;  /* Allows vertical resizing only */
+    min-height: 100px;
+}
+
+/* Primary button styling for forms */
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    width: 100%;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-color);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+/* Secondary button styling */
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: var(--dark-color);
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-secondary:hover {
+    background-color: #C4A373;
+    transform: translateY(-2px);
+}
+
+/* Form footer for links (e.g., "Don't have an account?") */
+.form-footer {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+.form-footer a {
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+/* 
+    ============================================
+    CART PAGE STYLES
+    ============================================
+*/
+
+/* Cart section container */
+.cart-section {
+    padding: 5rem 0;
+    min-height: 70vh;
+}
+
+/* Cart container for table and summary */
+.cart-container {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+/* Cart table styling */
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2rem;
+}
+
+.cart-table th {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem;
+    text-align: left;
+}
+
+.cart-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--secondary-color);
+}
+
+.cart-table tbody tr:hover {
+    background-color: var(--light-color);
+}
+
+/* Quantity input in cart */
+.quantity-input {
+    width: 60px;
+    padding: 0.5rem;
+    border: 1px solid var(--secondary-color);
+    border-radius: 5px;
+    text-align: center;
+}
+
+/* Remove button in cart */
+.btn-remove {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 0.5rem 0.8rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-remove:hover {
+    background-color: #c82333;
+}
+
+/* Cart summary section */
+.cart-summary {
+    border-top: 2px solid var(--accent-color);
+    padding-top: 1.5rem;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.8rem;
+    padding: 0.5rem 0;
+}
+
+.total-row {
+    border-top: 2px solid var(--secondary-color);
+    padding-top: 1rem;
+    margin-top: 1rem;
+    font-size: 1.2rem;
+}
+
+/* Cart action buttons */
+.cart-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.cart-actions .btn {
+    flex: 1;
+    min-width: 150px;
+    text-align: center;
+}
+
+/* 
+    ============================================
+    CHECKOUT PAGE STYLES
+    ============================================
+*/
+
+/* Checkout section container */
+.checkout-section {
+    padding: 5rem 0;
+    min-height: 70vh;
+}
+
+/* Checkout container with two-column layout */
+.checkout-container {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 2rem;
+}
+
+/* Order summary card */
+.order-summary {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    height: fit-content;
+}
+
+.order-summary h3 {
+    margin-bottom: 1.5rem;
+    color: var(--accent-color);
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 0.5rem;
+}
+
+/* Summary items list */
+.summary-items {
+    margin-bottom: 1.5rem;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.8rem 0;
+    border-bottom: 1px dashed var(--secondary-color);
+}
+
+/* Summary totals */
+.summary-totals {
+    border-top: 2px solid var(--secondary-color);
+    padding-top: 1rem;
+    margin-top: 1rem;
+}
+
+.final-total {
+    font-size: 1.3rem;
+    color: var(--accent-color);
+}
+
+/* Checkout form container */
+.checkout-form-container {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.checkout-form-container h3 {
+    margin-bottom: 1.5rem;
+    color: var(--accent-color);
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 0.5rem;
+}
+
+/* Checkout buttons container */
+.checkout-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+.checkout-buttons .btn {
+    flex: 1;
+    min-width: 120px;
+}
+
+/* 
+    ============================================
+    INVOICE PAGE STYLES
+    ============================================
+*/
+
+/* Invoice section container */
+.invoice-section {
+    padding: 5rem 0;
+    min-height: 70vh;
+}
+
+/* Invoice container with print-friendly styling */
+.invoice-container {
+    background-color: white;
+    padding: 3rem;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Invoice header with logo and info */
+.invoice-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid var(--secondary-color);
+}
+
+.invoice-logo h2 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.invoice-info {
+    text-align: right;
+}
+
+.invoice-info h3 {
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+}
+
+/* Customer information section */
+.invoice-customer {
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background-color: var(--light-color);
+    border-radius: 5px;
+}
+
+/* Invoice items table */
+.invoice-items {
+    margin-bottom: 2rem;
+}
+
+.invoice-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.invoice-table th {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem;
+    text-align: left;
+}
+
+.invoice-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--secondary-color);
+}
+
+/* Invoice totals section */
+.invoice-totals {
+    border-top: 2px solid var(--accent-color);
+    padding-top: 1rem;
+    margin-top: 2rem;
+}
+
+.invoice-totals .total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.8rem;
+}
+
+/* Payment information */
+.invoice-payment {
+    margin-top: 2rem;
+    padding: 1rem;
+    background-color: var(--light-color);
+    border-radius: 5px;
+}
+
+.status-paid {
+    color: #28a745;
+    font-weight: bold;
+}
+
+/* Invoice action buttons */
+.invoice-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    justify-content: center;
+}
+
+/* 
+    ============================================
+    ABOUT US PAGE STYLES
+    ============================================
+*/
+
+/* About section container */
+.about-section {
+    padding: 5rem 0;
+    min-height: 70vh;
+}
+
+/* About content container */
+.about-content {
+    background-color: white;
+    padding: 3rem;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+/* Student information section */
+.student-info {
+    margin-bottom: 3rem;
+}
+
+.student-info h3 {
+    color: var(--accent-color);
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 0.5rem;
+}
+
+/* Info grid for student details */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    background-color: var(--light-color);
+    border-radius: 5px;
+}
+
+.info-item strong {
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+}
+
+/* Contact section in about page */
+.contact-section {
+    margin-bottom: 3rem;
+    padding: 2rem;
+    background-color: var(--light-color);
+    border-radius: 10px;
+}
+
+.contact-section h3 {
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+}
+
+.email-link {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+}
+
+.email-link a {
+    color: var(--accent-color);
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.email-link a:hover {
+    color: var(--primary-color);
+}
+
+/* Business information section */
+.business-info {
+    padding: 2rem;
+    background-color: var(--light-color);
+    border-radius: 10px;
+}
+
+.business-info h3 {
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+}
+
+/* 
+    ============================================
+    RESPONSIVE DESIGN - MEDIA QUERIES
+    ============================================
+    These styles ensure the website looks good on all device sizes
+*/
+
+/* Tablet and smaller screens (max-width: 768px) */
+@media (max-width: 768px) {
+    /* Stack header content vertically on mobile */
+    .header-content {
+        flex-direction: column;
+    }
+    
+    /* Adjust navigation spacing */
+    nav ul {
+        margin-top: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    nav li {
+        margin: 0.5rem;
+    }
+    
+    /* Reduce hero heading size */
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+    
+    /* Stack welcome and contact sections vertically */
+    .welcome-content,
+    .contact-content {
+        flex-direction: column;
+    }
+    
+    /* Stack checkout container vertically */
+    .checkout-container {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Stack invoice header vertically */
+    .invoice-header {
+        flex-direction: column;
+    }
+    
+    .invoice-info {
+        text-align: left;
+        margin-top: 1rem;
+    }
+    
+    /* Make cart table scrollable on mobile */
+    .cart-container {
+        overflow-x: auto;
+    }
+    
+    /* Stack cart action buttons */
+    .cart-actions {
+        flex-direction: column;
+    }
+    
+    .cart-actions .btn {
+        width: 100%;
+    }
+    
+    /* Stack checkout buttons */
+    .checkout-buttons {
+        flex-direction: column;
+    }
+    
+    .checkout-buttons .btn {
+        width: 100%;
+    }
+    
+    /* Adjust form container padding on mobile */
+    .form-container {
+        padding: 2rem 1.5rem;
+    }
+    
+    /* Stack info grid on mobile */
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Small mobile devices (max-width: 480px) */
+@media (max-width: 480px) {
+    /* Further reduce hero heading */
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+    
+    /* Reduce section padding */
+    section {
+        padding: 3rem 0;
+    }
+    
+    /* Adjust container width for very small screens */
+    .container {
+        width: 95%;
+    }
+}

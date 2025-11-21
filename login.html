@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!-- 
+    Adien-Neil McLeod
+    2407731
+    Web Programming (CIT2011)
+    Individual assignment 2
+    Semester 2 AY 24-25
+-->
+<html lang="en">
+<head>
+    <!-- Meta tags for character encoding and responsive design -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - McLeod's Cafe</title>
+    <!-- font for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Link to external CSS stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 
+        Header Section
+    -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo">McLeod's <span>Cafe</span></div>
+                    <p class="slogan">Pause. Sip. Relax.</p>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#menu">Menu</a></li>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- 
+        Main Content Section: Contains the login form
+        I use semantic <main> element for the page structure
+    -->
+    <main>
+        <section class="form-section">
+            <div class="container">
+                <div class="form-container">
+                    <h2 class="section-title">Login to Your Account</h2>
+                    <!-- 
+                        Login Form, this collects the user credentials
+                       
+                    -->
+                    <form class="login-form" action="#" method="post">
+                        <!-- Username -->
+                        <div class="form-group">
+                            <label for="username">Username:</label>
+                            <input type="text" id="username" name="username" required 
+                                   placeholder="Enter your username">
+                        </div>
+                        
+                        <!-- Password -->
+                        <div class="form-group">
+                            <label for="password">Password:</label>
+                            <input type="password" id="password" name="password" required 
+                                   placeholder="Enter your password">
+                        </div>
+                        
+                        <!-- Submit -->
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary">Login</button>
+                        </div>
+                        
+                        <!-- Link to registration page for new users -->
+                        <div class="form-footer">
+                            <p>Don't have an account? <a href="register.html">Register here</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 
+        Footer 
+    -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">McLeod's <span>Cafe</span></div>
+                <p>Where community and coffee come together</p>
+                <div class="copyright">
+                    &copy; 2025 McLeod's Cafe. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+

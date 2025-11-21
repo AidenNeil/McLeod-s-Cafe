@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<!-- 
+    Adien-Neil McLeod
+    2407731
+    Web Programming (CIT2011)
+    Individual assignment 2
+    Semester 2 AY 24-25
+-->
+<html lang="en">
+<head>
+    <!-- Meta tags for character encoding and responsive design -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - McLeod's Cafe</title>
+    <!-- font for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Link to external CSS stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 
+        Header Section
+    -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo">McLeod's <span>Cafe</span></div>
+                    <p class="slogan">Pause. Sip. Relax.</p>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#menu">Menu</a></li>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- 
+        Main Content Section that Contains the shopping cart
+        I use semantic <main> element for the page structure
+    -->
+    <main>
+        <section class="cart-section">
+            <div class="container">
+                <h2 class="section-title">Your Shopping Cart</h2>
+                
+                <!-- 
+                    Cart Table, here displays the cart items with all required details
+                    I use table structure for organized data presentation
+                -->
+                <div class="cart-container">
+                    <table class="cart-table">
+                        <!-- Table Header, here are the column labels -->
+                        <thead>
+                            <tr>
+                                <th>Item Name</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Sub-total</th>
+                                <th>Discount</th>
+                                <th>Tax</th>
+                                <th>Total</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <!--  cart items -->
+                        <tbody>
+                            <!-- Sample Cart Item 1 -->
+                            <tr>
+                                <td>Cappuccino</td>
+                                <td>$4.50</td>
+                                <td>
+                                    <input type="number" min="1" value="2" class="quantity-input">
+                                </td>
+                                <td>$9.00</td>
+                                <td>$0.00</td>
+                                <td>$1.35</td>
+                                <td>$10.35</td>
+                                <td>
+                                    <button class="btn-remove" title="Remove item">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <!-- Sample Cart Item 2 -->
+                            <tr>
+                                <td>Blueberry Muffin</td>
+                                <td>$3.75</td>
+                                <td>
+                                    <input type="number" min="1" value="1" class="quantity-input">
+                                </td>
+                                <td>$3.75</td>
+                                <td>$0.38</td>
+                                <td>$0.51</td>
+                                <td>$3.88</td>
+                                <td>
+                                    <button class="btn-remove" title="Remove item">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <!-- Sample Cart Item 3 -->
+                            <tr>
+                                <td>Latte</td>
+                                <td>$4.75</td>
+                                <td>
+                                    <input type="number" min="1" value="1" class="quantity-input">
+                                </td>
+                                <td>$4.75</td>
+                                <td>$0.00</td>
+                                <td>$0.71</td>
+                                <td>$5.46</td>
+                                <td>
+                                    <button class="btn-remove" title="Remove item">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <!-- 
+                        Cart Summary, this displays the totals and action buttons
+                        Shows subtotal, discount, tax, and final total
+                    -->
+                    <div class="cart-summary">
+                        <div class="summary-row">
+                            <strong>Sub-total:</strong>
+                            <span>$17.50</span>
+                        </div>
+                        <div class="summary-row">
+                            <strong>Discount:</strong>
+                            <span>-$0.38</span>
+                        </div>
+                        <div class="summary-row">
+                            <strong>Tax (15%):</strong>
+                            <span>$2.57</span>
+                        </div>
+                        <div class="summary-row total-row">
+                            <strong>Total Cost:</strong>
+                            <span>$19.69</span>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="cart-actions">
+                            <a href="index.html#menu" class="btn btn-secondary">Continue Shopping</a>
+                            <a href="checkout.html" class="btn btn-primary">Proceed to Checkout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 
+        Footer Section
+    -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">McLeod's <span>Cafe</span></div>
+                <p>Where community and coffee come together</p>
+                <div class="copyright">
+                    &copy; 2025 McLeod's Cafe. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+

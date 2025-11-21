@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<!-- 
+    Adien-Neil McLeod
+-->
+<html lang="en">
+<head>
+    <!-- Meta tags for character encoding and responsive design -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - McLeod's Cafe</title>
+    <!-- External font-awesome library for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Link to external CSS stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 
+        Header Section
+    -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo">McLeod's <span>Cafe</span></div>
+                    <p class="slogan">Pause. Sip. Relax.</p>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#menu">Menu</a></li>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- 
+        Content Section that Contains checkout form and cart summary
+        I use semantic <main> element for the page structure
+    -->
+    <main>
+        <section class="checkout-section">
+            <div class="container">
+                <h2 class="section-title">Checkout</h2>
+                
+                <div class="checkout-container">
+                    <!-- 
+                        Order Summary Section, here displays the cart items and totals
+                        it shows what the customer is purchasing
+                    -->
+                    <div class="order-summary">
+                        <h3>Order Summary</h3>
+                        <div class="summary-items">
+                            <div class="summary-item">
+                                <span>Cappuccino x2</span>
+                                <span>$10.35</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Blueberry Muffin x1</span>
+                                <span>$3.88</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Latte x1</span>
+                                <span>$5.46</span>
+                            </div>
+                        </div>
+                        <div class="summary-totals">
+                            <div class="total-row">
+                                <strong>Sub-total:</strong>
+                                <span>$17.50</span>
+                            </div>
+                            <div class="total-row">
+                                <strong>Discount:</strong>
+                                <span>-$0.38</span>
+                            </div>
+                            <div class="total-row">
+                                <strong>Tax:</strong>
+                                <span>$2.57</span>
+                            </div>
+                            <div class="total-row final-total">
+                                <strong>Total Cost:</strong>
+                                <span>$19.69</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 
+                        Shipping Details 
+                    -->
+                    <div class="checkout-form-container">
+                        <h3>Shipping Details</h3>
+                        <form class="checkout-form" action="#" method="post">
+                            <!-- Full Name -->
+                            <div class="form-group">
+                                <label for="shipping-name">Full Name:</label>
+                                <input type="text" id="shipping-name" name="shipping-name" required 
+                                       placeholder="Enter your full name">
+                            </div>
+                            
+                            <!-- Address -->
+                            <div class="form-group">
+                                <label for="shipping-address">Address:</label>
+                                <textarea id="shipping-address" name="shipping-address" required 
+                                          rows="3" placeholder="Enter your complete address"></textarea>
+                            </div>
+                            
+                            <!-- parish -->
+                            <div class="form-group">
+                                <label for="shipping-city">Parish:</label>
+                                <input type="text" id="shipping-city" name="shipping-city" required 
+                                       placeholder="Enter your city">
+                            </div>
+                            
+                            <!-- Postal Code -->
+                            <div class="form-group">
+                                <label for="shipping-postal">Postal Code:</label>
+                                <input type="text" id="shipping-postal" name="shipping-postal" required 
+                                       placeholder="Enter postal code">
+                            </div>
+                            
+                            <!-- Phone Number -->
+                            <div class="form-group">
+                                <label for="shipping-phone">Phone Number:</label>
+                                <input type="tel" id="shipping-phone" name="shipping-phone" required 
+                                       placeholder="Enter your phone number">
+                            </div>
+                            
+                            <!-- Amount Being Paid -->
+                            <div class="form-group">
+                                <label for="amount-paid">Amount Being Paid:</label>
+                                <input type="number" id="amount-paid" name="amount-paid" required 
+                                       step="0.01" min="19.69" value="19.69" placeholder="Enter amount">
+                            </div>
+                            
+                            
+                            <div class="checkout-buttons">
+                                <button type="submit" class="btn btn-primary">Confirm</button>
+                                <button type="button" class="btn btn-secondary" onclick="window.location.href='cart.html'">Cancel</button>
+                                <button type="reset" class="btn btn-secondary">Clear All</button>
+                                <button type="submit" class="btn btn-primary">Check Out</button>
+                                <button type="button" class="btn btn-secondary" onclick="window.location.href='index.html'">Close</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">McLeod's <span>Cafe</span></div>
+                <p>Where community and coffee come together</p>
+                <div class="copyright">
+                    &copy; 2025 McLeod's Cafe. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+

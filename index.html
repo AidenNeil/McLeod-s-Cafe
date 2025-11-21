@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<!-- 
+    Adien-Neil McLeod
+    2407731
+    Web Programming (CIT2011)
+    Individual assignment 2
+    Semester 2 AY 24-25
+-->
+<html lang="en">
+<head>
+    <!-- Meta tags for character encoding and responsive design -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>McLeod's Cafe - Cozy Coffee & Pastries</title>
+    <!-- font for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Link to external CSS stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 
+        Header Section
+    -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo">McLeod's <span>Cafe</span></div>
+                    <p class="slogan">Pause. Sip. Relax.</p>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#menu">Menu</a></li>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- 
+        Hero Section, this is the main banner area with the welcome message
+        I use a background image with overlay for visual appeal
+    -->
+    <section class="hero">
+        <div class="container">
+            <h1>Welcome to McLeod's Cafe</h1>
+            <p>Where every cup tells a story and every bite brings joy</p>
+            <a href="#menu" class="btn">View Our Menu</a>
+        </div>
+    </section>
+
+    <!-- 
+        Welcome Section, this displays the cafe's story and history
+        I use flexbox layout to display text and image side by side
+    -->
+    <section id="welcome">
+        <div class="container">
+            <h2 class="section-title">Our Story</h2>
+            <div class="welcome-content">
+                <div class="welcome-text">
+                    <p>Established in 2025, McLeod's Café was created with one purpose: to give busy people a calm and welcoming place to relax and recharge. In a world that moves quickly, we wanted to build a space where you can slow down, enjoy a comforting cup of coffee, and feel at ease.</p>
+                    <p>Our aim is to bring together quality, warmth, and community. We use responsibly sourced beans, prepare every drink with care, and bake our pastries fresh each day to create an inviting atmosphere from the moment you walk in.</p>
+                    <p>Whether you are taking a break from work, studying, or meeting someone special, McLeod's Café offers a peaceful corner where good coffee and good moments come naturally.</p>
+                    <p>A place for busy people to unwind. A place where ordinary moments feel refreshing. Welcome to McLeod's Café.</p>
+                </div>
+                <div class="welcome-image">
+                    <img src="Assets/cold-coffee-drink.webp" alt="Cold coffee drink">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+        Menu Section, this displays all available products organized by category
+        I use CSS Grid for responsive layout of menu categories
+    -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2 class="section-title">Our Menu</h2>
+            <div class="menu-container">
+                <div class="menu-category">
+                    <h3>Coffee & Espresso</h3>
+                    <ul class="menu-list">
+                        <li>Espresso <span class="price">$3.50</span></li>
+                        <li>Americano <span class="price">$4.00</span></li>
+                        <li>Cappuccino <span class="price">$4.50</span></li>
+                        <li>Latte <span class="price">$4.75</span></li>
+                        <li>Mocha <span class="price">$5.00</span></li>
+                        <li>Cold Brew <span class="price">$4.25</span></li>
+                    </ul>
+                </div>
+                <div class="menu-category">
+                    <h3>Tea & Specialties</h3>
+                    <ul class="menu-list">
+                        <li>English Breakfast Tea <span class="price">$3.50</span></li>
+                        <li>Earl Grey <span class="price">$3.50</span></li>
+                        <li>Chai Latte <span class="price">$4.75</span></li>
+                        <li>Matcha Latte <span class="price">$5.25</span></li>
+                        <li>Hot Chocolate <span class="price">$4.25</span></li>
+                        <li>Iced Tea <span class="price">$3.75</span></li>
+                    </ul>
+                </div>
+                <div class="menu-category">
+                    <h3>Pastries & Snacks</h3>
+                    <ul class="menu-list">
+                        <li>Croissant <span class="price">$3.50</span></li>
+                        <li>Blueberry Muffin <span class="price">$3.75</span></li>
+                        <li>Chocolate Chip Cookie <span class="price">$2.50</span></li>
+                        <li>Banana Bread <span class="price">$4.00</span></li>
+                        <li>Quiche Lorraine <span class="price">$5.50</span></li>
+                        <li>Avocado Toast <span class="price">$7.50</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+        Contact Section, this contains the location, hours, and contact information
+        Includes social media links and a map placeholder
+    -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Visit Us</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <p>We'd love to see you at McLeod's Cafe! Whether you're looking for a quiet place to work, catching up with friends, or just need your daily caffeine fix, our doors are always open.</p>
+                    <div class="contact-details">
+                        <p><i class="fas fa-map-marker-alt"></i> 237 Old Hope Road, St. Andrew, Jamaica </p>
+                        <p><i class="fas fa-phone"></i> +1 (876) 123-4567</p>
+                        <p><i class="fas fa-envelope"></i> 2407731@utech.edu.jm</p>
+                        <p><i class="fas fa-clock"></i> Mon-Fri: 7am-7pm, Sat-Sun: 8am-6pm</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="map">
+                    <img src="Assets/Coffee shop.webp" alt="Coffee shop interior">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+        Footer Section: Contains copyright information and branding
+        I use semantic <footer> element for the page structure
+    -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">McLeod's <span>Cafe</span></div>
+                <p>Where community and coffee come together</p>
+                <div class="copyright">
+                    &copy; 2025 McLeod's Cafe. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
